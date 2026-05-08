@@ -1,0 +1,1 @@
+Sample upload file for Test Automation Playground file operations.

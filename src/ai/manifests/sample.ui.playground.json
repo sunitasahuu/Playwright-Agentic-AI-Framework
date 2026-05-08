@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_HOME_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#home",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "high",
+  "dataStrategy": "none",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "home",
+    "expectedText": "test|automation|playground",
+    "openPath": "/"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-home.smoke.spec.ts"
+  ]
+}

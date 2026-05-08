@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScenarioManifest",
+  "type": "object",
+  "required": [
+    "scenarioId",
+    "sourceType",
+    "sourceRef",
+    "layer",
+    "testType",
+    "riskLevel",
+    "dataStrategy",
+    "cleanupStrategy",
+    "targetFiles"
+  ],
+  "properties": {
+    "scenarioId": {
+      "type": "string"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "openapi",
+        "story",
+        "jira",
+        "user-input",
+        "screenshot"
+      ]
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "ui",
+        "api",
+        "hybrid"
+      ]
+    },
+    "testType": {
+      "type": "string",
+      "enum": [
+        "smoke",
+        "sanity",
+        "regression",
+        "contract"
+      ]
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "dataStrategy": {
+      "type": "string"
+    },
+    "cleanupStrategy": {
+      "type": "string"
+    },
+    "targetFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "api": {
+      "type": "object",
+      "required": [
+        "method",
+        "path",
+        "clientFixture",
+        "operation"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "clientFixture": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "expectedStatus": {
+          "type": "number"
+        },
+        "responseArrayProperty": {
+          "type": "string"
+        },
+        "sampleId": {
+          "type": "number"
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "expectedText": {
+          "type": "string"
+        },
+        "openPath": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_WIDGETS_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#widgets",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "none",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "widgets",
+    "expectedText": "Widgets Testing",
+    "openPath": "/pages/widgets.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-widgets-tables.smoke.spec.ts"
+  ]
+}

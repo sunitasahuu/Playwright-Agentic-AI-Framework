@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TestRegistry",
+  "type": "object",
+  "required": [
+    "version",
+    "generatedTests"
+  ],
+  "properties": {
+    "version": {
+      "type": "number"
+    },
+    "generatedTests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scenarioId",
+          "sourceRef",
+          "filePath",
+          "layer",
+          "owner",
+          "generatedBy",
+          "healingHistory"
+        ],
+        "properties": {
+          "scenarioId": {
+            "type": "string"
+          },
+          "sourceRef": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "ui",
+              "api",
+              "hybrid"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "generatedBy": {
+            "type": "string"
+          },
+          "lastValidatedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastExecutedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "healingHistory": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

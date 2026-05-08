@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_BROKEN_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#broken",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "none",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "broken",
+    "expectedText": "Broken Elements Testing",
+    "openPath": "/pages/broken.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-files-dynamic-broken.smoke.spec.ts"
+  ]
+}

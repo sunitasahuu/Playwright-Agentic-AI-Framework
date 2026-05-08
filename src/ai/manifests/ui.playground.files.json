@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_FILES_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#files",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "fixture-file",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "files",
+    "expectedText": "File Operations Testing",
+    "openPath": "/pages/files.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-files-dynamic-broken.smoke.spec.ts"
+  ]
+}

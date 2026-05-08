@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_DYNAMIC_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#dynamic",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "inline-fixture-data",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "dynamic",
+    "expectedText": "Dynamic Content Testing",
+    "openPath": "/pages/dynamic.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-files-dynamic-broken.smoke.spec.ts"
+  ]
+}

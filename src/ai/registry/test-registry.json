@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "generatedTests": [
+    {
+      "scenarioId": "API_USERS_GET_001",
+      "sourceRef": "dummyjson-users.yaml#getUsers",
+      "filePath": "tests/api/smoke/users.smoke.spec.ts",
+      "layer": "api",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_ALERTS_001",
+      "sourceRef": "apptesting.pl#alerts",
+      "filePath": "tests/ui/smoke/playground-alerts-windows.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_BROKEN_001",
+      "sourceRef": "apptesting.pl#broken",
+      "filePath": "tests/ui/smoke/playground-files-dynamic-broken.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_DYNAMIC_001",
+      "sourceRef": "apptesting.pl#dynamic",
+      "filePath": "tests/ui/smoke/playground-files-dynamic-broken.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_FILES_001",
+      "sourceRef": "apptesting.pl#files",
+      "filePath": "tests/ui/smoke/playground-files-dynamic-broken.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_FORMS_001",
+      "sourceRef": "apptesting.pl#forms",
+      "filePath": "tests/ui/smoke/playground-forms-interactions.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_HOME_001",
+      "sourceRef": "apptesting.pl#home",
+      "filePath": "tests/ui/smoke/playground-home.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_INTERACTIONS_001",
+      "sourceRef": "apptesting.pl#interactions",
+      "filePath": "tests/ui/smoke/playground-forms-interactions.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_TABLES_001",
+      "sourceRef": "apptesting.pl#tables",
+      "filePath": "tests/ui/smoke/playground-widgets-tables.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_WIDGETS_001",
+      "sourceRef": "apptesting.pl#widgets",
+      "filePath": "tests/ui/smoke/playground-widgets-tables.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    },
+    {
+      "scenarioId": "UI_PLAYGROUND_WINDOWS_001",
+      "sourceRef": "apptesting.pl#windows",
+      "filePath": "tests/ui/smoke/playground-alerts-windows.smoke.spec.ts",
+      "layer": "ui",
+      "owner": "framework",
+      "generatedBy": "seed",
+      "lastValidatedAt": null,
+      "lastExecutedAt": null,
+      "lastStatus": null,
+      "healingHistory": []
+    }
+  ]
+}

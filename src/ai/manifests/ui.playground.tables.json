@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_TABLES_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#tables",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "none",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "tables",
+    "expectedText": "Tables Testing",
+    "openPath": "/pages/tables.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-widgets-tables.smoke.spec.ts"
+  ]
+}

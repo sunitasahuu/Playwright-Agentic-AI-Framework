@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_FORMS_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#forms",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "inline-fixture-data",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "forms",
+    "expectedText": "Forms Testing",
+    "openPath": "/pages/forms.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-forms-interactions.smoke.spec.ts"
+  ]
+}

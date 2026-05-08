@@ -1,0 +1,18 @@
+{
+  "scenarioId": "UI_PLAYGROUND_WINDOWS_001",
+  "sourceType": "story",
+  "sourceRef": "apptesting.pl#windows",
+  "layer": "ui",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "none",
+  "cleanupStrategy": "none",
+  "ui": {
+    "area": "windows",
+    "expectedText": "Windows Testing",
+    "openPath": "/pages/windows.html"
+  },
+  "targetFiles": [
+    "tests/ui/smoke/playground-alerts-windows.smoke.spec.ts"
+  ]
+}

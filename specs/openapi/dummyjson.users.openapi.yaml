@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: DummyJSON Users Practice API
+  version: 1.0.0
+servers:
+  - url: https://dummyjson.com
+paths:
+  /users:
+    get:
+      operationId: getUsers
+      summary: List users with pagination
+      x-riskLevel: medium
+      responses:
+        '200':
+          description: Users are returned
+  /products:
+    get:
+      operationId: getProducts
+      summary: List products with pagination
+      x-riskLevel: medium
+      responses:
+        '200':
+          description: Products are returned

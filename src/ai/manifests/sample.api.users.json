@@ -1,0 +1,24 @@
+{
+  "scenarioId": "API_USERS_GET_001",
+  "sourceType": "openapi",
+  "sourceRef": "dummyjson-users.yaml#getUsers",
+  "layer": "api",
+  "testType": "smoke",
+  "riskLevel": "medium",
+  "dataStrategy": "none",
+  "cleanupStrategy": "none",
+  "api": {
+    "method": "GET",
+    "path": "/users",
+    "clientFixture": "usersClient",
+    "operation": "list",
+    "expectedStatus": 200,
+    "responseArrayProperty": "users",
+    "query": {
+      "limit": 10
+    }
+  },
+  "targetFiles": [
+    "tests/api/smoke/users.smoke.spec.ts"
+  ]
+}
