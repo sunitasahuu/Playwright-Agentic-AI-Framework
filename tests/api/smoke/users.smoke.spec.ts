@@ -3,14 +3,17 @@
 // sourceRef: dummyjson-users.yaml#getUsers
 
 import { test, expect } from '@fixtures/base.fixture';
+import { pagedUsersSchema } from '@api/contracts/dummyjson.contracts';
 import { expectJsonResponse } from '@utils/assertions';
+import { expectToMatchSchema } from '@utils/api-contract';
 
 test.describe('@api @smoke users', () => {
   test('[api] API_USERS_GET_001 - list /users matches source contract', async ({ usersClient }) => {
-    const response = await usersClient.list({"limit":10});
+    const response = await usersClient.list({ limit: 10 });
     await expectJsonResponse(response, 200);
 
     const body = await response.json();
+    expectToMatchSchema(body, pagedUsersSchema);
     expect(Array.isArray(body.users)).toBe(true);
     expect(body.users.length).toBeGreaterThan(0);
   });

@@ -76,13 +76,23 @@ npm run test:smoke
 - `npm run test:hybrid`
 - `npm run agentic -- --action=plan --mode=ui --input-type=story --strategy=plan-only --env=local`
 - `npm run agentic -- --action=generate --mode=api --input-type=openapi --strategy=extend --env=qa`
+- `npm run agentic -- --action=normalize --mode=ui --input-type=jira --env=local`
+- `npm run agentic -- --action=normalize --mode=ui --input-type=user-input --env=local`
+- `npm run agentic -- --action=normalize --mode=ui --input-type=screenshot --env=local`
+- `npm run agentic -- --action=promote --mode=ui --input-type=story --strategy=auto --env=local`
 - `npm run agentic -- --action=run --mode=ui --env=local`
+- `npm run agentic -- --action=classify --mode=ui --env=local`
+- `npm run agentic -- --action=heal --mode=ui --env=local`
+- `npm run agentic -- --action=flakes --mode=ui --env=local`
+- `npm run agentic -- --action=analytics --mode=ui --env=local`
+- `npm run agentic -- --action=security --env=local`
 - `npm run agentic -- --action=full --mode=smoke --input-type=openapi --strategy=auto --env=local`
 - `npm run auth:setup`
 - `npm run validate:manifests`
 - `npm run plan:changes`
 - `npm run registry:check`
 - `npm run validate:framework`
+- `npm run validate:secrets`
 - `npm run validate`
 - `npm run artifacts:init`
 - `npm run generate:sample`

@@ -6,6 +6,7 @@ import { PostsClient } from '@api/clients/posts.client';
 import { ProductsClient } from '@api/clients/products.client';
 import { UsersClient } from '@api/clients/users.client';
 import { TestAutomationPlaygroundPage } from '@pages/app/test-automation-playground.page';
+import { TestDataManager } from '@utils/test-data-manager';
 
 type FrameworkFixtures = {
   runtime: RuntimeConfig;
@@ -16,6 +17,7 @@ type FrameworkFixtures = {
   cartsClient: CartsClient;
   postsClient: PostsClient;
   playgroundPage: TestAutomationPlaygroundPage;
+  testData: TestDataManager;
 };
 
 export const test = base.extend<FrameworkFixtures>({
@@ -57,6 +59,12 @@ export const test = base.extend<FrameworkFixtures>({
 
   playgroundPage: async ({ page }, use) => {
     await use(new TestAutomationPlaygroundPage(page));
+  },
+
+  testData: async ({}, use) => {
+    const manager = new TestDataManager();
+    await use(manager);
+    await manager.cleanup();
   }
 });
 

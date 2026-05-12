@@ -4,6 +4,41 @@ import { existsSync } from 'fs';
 
 const runtime = loadRuntimeConfig();
 const systemChromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const browserMatrix = process.env.BROWSER_MATRIX ?? 'chromium';
+const uiTestMatch = ['tests/ui/**/*.spec.ts', 'tests/hybrid/**/*.spec.ts'];
+
+const chromiumProject = {
+  name: 'chromium',
+  testMatch: uiTestMatch,
+  use: {
+    ...devices['Desktop Chrome'],
+    ...(existsSync(systemChromePath)
+      ? { channel: 'chrome' as const, launchOptions: { executablePath: systemChromePath } }
+      : {})
+  }
+};
+
+const crossBrowserProjects =
+  browserMatrix === 'full'
+    ? [
+        chromiumProject,
+        {
+          name: 'firefox',
+          testMatch: uiTestMatch,
+          use: devices['Desktop Firefox']
+        },
+        {
+          name: 'webkit',
+          testMatch: uiTestMatch,
+          use: devices['Desktop Safari']
+        },
+        {
+          name: 'mobile-chrome',
+          testMatch: uiTestMatch,
+          use: devices['Pixel 5']
+        }
+      ]
+    : [chromiumProject];
 
 export default defineConfig({
   testDir: './tests',
@@ -25,16 +60,7 @@ export default defineConfig({
     navigationTimeout: 30_000
   },
   projects: [
-    {
-      name: 'chromium',
-      testMatch: ['tests/ui/**/*.spec.ts', 'tests/hybrid/**/*.spec.ts'],
-      use: {
-        ...devices['Desktop Chrome'],
-        ...(existsSync(systemChromePath)
-          ? { channel: 'chrome' as const, launchOptions: { executablePath: systemChromePath } }
-          : {})
-      }
-    },
+    ...crossBrowserProjects,
     {
       name: 'api-only',
       testMatch: ['tests/api/**/*.spec.ts']

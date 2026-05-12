@@ -27,12 +27,17 @@ function buildApiTest(manifest) {
   const expectedStatus = api.expectedStatus ?? 200;
   const operation = api.operation ?? 'list';
   const responseArrayProperty = api.responseArrayProperty ?? 'users';
-  const query = api.query ? JSON.stringify(api.query) : undefined;
+  const query = api.query ? formatObjectLiteral(api.query) : undefined;
   const call = buildApiCall(clientFixture, operation, query, api.sampleId);
   const expectedOutcome = `${operation} ${api.path ?? 'API resource'} matches source contract`;
+  const schema = schemaForResponseArray(responseArrayProperty);
+  const schemaImport = schema ? `import { ${schema} } from '@api/contracts/dummyjson.contracts';\n` : '';
+  const contractImport = schema ? "import { expectToMatchSchema } from '@utils/api-contract';\n" : '';
+  const schemaAssertion = schema ? `    expectToMatchSchema(body, ${schema});\n` : '';
 
   return `${sourceComment(manifest)}
 import { test, expect } from '@fixtures/base.fixture';
+${schemaImport}${contractImport}
 import { expectJsonResponse } from '@utils/assertions';
 
 test.describe('@api @${manifest.testType} ${feature}', () => {
@@ -41,6 +46,7 @@ test.describe('@api @${manifest.testType} ${feature}', () => {
     await expectJsonResponse(response, ${expectedStatus});
 
     const body = await response.json();
+${schemaAssertion}    expect(body).toBeDefined();
     expect(Array.isArray(body.${responseArrayProperty})).toBe(true);
     expect(body.${responseArrayProperty}.length).toBeGreaterThan(0);
   });
@@ -59,18 +65,49 @@ function buildApiCall(clientFixture, operation, query, sampleId) {
 function buildUiTest(manifest) {
   const feature = toFeatureName(manifest);
   const expectedPattern = manifest.ui?.expectedText ?? 'test|automation|playground';
+  const area = manifest.ui?.area ?? 'home';
+  const wrapperCall = uiWrapperCallForArea(area);
   return `${sourceComment(manifest)}
 import { test, expect } from '@fixtures/base.fixture';
 
 test.describe('@ui @${manifest.testType} ${feature}', () => {
-  test('[ui] ${manifest.scenarioId} - playground home loads', async ({ playgroundPage, page }) => {
-    await playgroundPage.open();
-    await playgroundPage.expectLoaded();
+  test('[ui] ${manifest.scenarioId} - ${area} flow matches source expectation', async ({ playgroundPage, page }) => {
+    await ${wrapperCall};
 
     await expect(page.locator('body')).toContainText(/${expectedPattern}/i);
   });
 });
 `;
+}
+
+function uiWrapperCallForArea(area) {
+  const calls = {
+    home: 'playgroundPage.open()',
+    forms: 'playgroundPage.verifyForms()',
+    interactions: 'playgroundPage.verifyInteractions()',
+    widgets: 'playgroundPage.verifyWidgets()',
+    tables: 'playgroundPage.verifyTables()',
+    alerts: 'playgroundPage.verifyAlerts()',
+    windows: 'playgroundPage.verifyWindows()',
+    files: 'playgroundPage.verifyFiles()',
+    dynamic: 'playgroundPage.verifyDynamicContent()',
+    broken: 'playgroundPage.verifyBrokenElements()'
+  };
+
+  return calls[area] ?? `playgroundPage.openArea('${area}')`;
+}
+
+function schemaForResponseArray(propertyName) {
+  const schemas = {
+    users: 'pagedUsersSchema',
+    products: 'pagedProductsSchema'
+  };
+
+  return schemas[propertyName];
+}
+
+function formatObjectLiteral(value) {
+  return JSON.stringify(value).replace(/"([^"]+)":/g, '$1: ');
 }
 
 function buildHybridTest(manifest) {

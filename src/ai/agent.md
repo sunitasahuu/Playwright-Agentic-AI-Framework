@@ -41,8 +41,11 @@ UI automation must follow Page Object Model + Component Object Model:
 5. Sync registry after generation.
 6. Validate manifests, output, and registry.
 7. Execute selected scope.
-8. Heal only allowed test-side issues.
-9. Record artifacts and registry updates.
+8. Update registry execution metadata.
+9. Classify failures.
+10. Create a healing plan only for allowed test-side issues.
+11. Analyze flake candidates and execution analytics.
+12. Record artifacts and registry updates.
 
 ## State planning
 Before writing files, agents must run or follow the equivalent of `npm run plan:changes`.
