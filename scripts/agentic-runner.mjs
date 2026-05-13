@@ -26,7 +26,7 @@ const action = options.action ?? 'full';
 const mode = options.mode ?? 'all';
 const inputType = options.inputType ?? 'none';
 const strategy = options.strategy ?? 'auto';
-const testEnv = options.env ?? process.env.TEST_ENV ?? 'local';
+const testEnv = options.testEnv ?? options.test_env ?? options.env ?? process.env.TEST_ENV ?? process.env.test_env ?? 'local';
 
 if (!allowedActions.has(action)) fail(`Unsupported action: ${action}`);
 if (!allowedModes.has(mode)) fail(`Unsupported mode: ${mode}`);
@@ -36,6 +36,7 @@ if (!allowedStrategies.has(strategy)) fail(`Unsupported strategy: ${strategy}`);
 const env = {
   ...process.env,
   TEST_ENV: testEnv,
+  test_env: testEnv,
   INPUT_TYPE: inputType,
   WRITE_STRATEGY: strategy
 };

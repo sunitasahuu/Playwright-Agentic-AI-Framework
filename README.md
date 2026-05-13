@@ -62,10 +62,28 @@ Every generated test and artifact must map back to a source.
 npm install
 npx playwright install --with-deps
 cp .env.example .env
+cp .env.local.example .env.local
 npm run typecheck
 npm run validate:manifests
 npm run registry:check
 npm run test:smoke
+```
+
+## Environment config
+Runtime config is loaded from `.env` plus an environment-specific file:
+
+- `TEST_ENV=local` loads `.env.local`
+- `TEST_ENV=qa` loads `.env.qa`
+- `TEST_ENV=stage` loads `.env.stage`
+
+Use `.env` for shared defaults and `.env.<TEST_ENV>` for environment-specific URLs, credentials, and test data. Shell or CI variables still take precedence over file values.
+
+Examples:
+
+```bash
+TEST_ENV=qa npm run test:api
+npm run agentic -- --action=run --mode=ui --env=stage
+npm run agentic -- --action=run --mode=api --test-env=qa
 ```
 
 ## NPM scripts
